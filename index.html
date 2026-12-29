@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore fresher job market trends, in-demand skills, salary ranges and hiring locations." />
+  <title>Launchpad — Fresher Job Market Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>launchpad<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#skills"><span>⌘</span> Skills demand</a>
+        <a class="nav-item" href="#locations"><span>◎</span> Locations</a>
+        <a class="nav-item" href="#roles"><span>▤</span> Role explorer</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">HP</div>
+          <div><strong>Career insights</strong><small>Fresher edition</small></div>
+        </div>
+        <div class="side-note">Built to make your next move clearer.</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Market overview</strong></div>
+        <div class="top-actions"><span class="live-dot"></span><span>Demo dataset</span><button class="export-btn" id="exportBtn">↓ Export CSV</button></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div>
+          <div class="eyebrow">YOUR CAREER, WITH CONTEXT</div>
+          <h1>Fresher job market<br><em>at a glance.</em></h1>
+          <p class="subheading">Explore hiring signals, discover in-demand skills, and make smarter learning decisions.</p>
+        </div>
+        <div class="heading-meta"><span class="meta-icon">↗</span><div><strong>Market snapshot</strong><small>Illustrative sample data · 2026</small></div></div>
+      </section>
+
+      <section class="filter-bar" aria-label="Dashboard filters">
+        <div class="filter-title">FILTER VIEW</div>
+        <label>Role category<select id="roleFilter"><option value="All">All roles</option><option value="Software">Software development</option><option value="Data">Data & analytics</option><option value="Cloud">Cloud & DevOps</option><option value="Design">Design</option></select></label>
+        <label>Experience<select id="experienceFilter"><option value="All">All levels</option><option value="Internship">Internship</option><option value="Fresher">Fresher</option></select></label>
+        <button class="reset-btn" id="resetBtn">↺ Reset</button>
+      </section>
+
+      <section class="metrics-grid" aria-label="Key metrics">
+        <article class="metric-card"><div class="metric-top"><span>SAMPLE ROLES</span><span class="metric-icon purple">▤</span></div><div class="metric-value" id="jobsMetric">12</div><div class="metric-foot">Demo records in this view</div></article>
+        <article class="metric-card"><div class="metric-top"><span>SKILLS TRACKED</span><span class="metric-icon blue">⌘</span></div><div class="metric-value" id="skillsMetric">18</div><div class="metric-foot">Across selected job roles</div></article>
+        <article class="metric-card"><div class="metric-top"><span>HIRING CITIES</span><span class="metric-icon green">◎</span></div><div class="metric-value" id="citiesMetric">8</div><div class="metric-foot">Major Indian tech hubs</div></article>
+        <article class="metric-card"><div class="metric-top"><span>MEDIAN CTC</span><span class="metric-icon orange">₹</span></div><div class="metric-value" id="salaryMetric">₹4.4L</div><div class="metric-foot">Illustrative annual package</div></article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel skill-panel" id="skills">
+          <div class="panel-heading"><div><div class="eyebrow">WHAT EMPLOYERS ASK FOR</div><h2>Skills in demand</h2></div><span class="panel-tag">TOP 6</span></div>
+          <p class="panel-desc">Share of sample listings mentioning each skill.</p>
+          <div id="skillsChart" class="bar-chart"></div>
+          <div class="chart-foot"><span class="legend-dot"></span> Mention frequency · sample dataset</div>
+        </article>
+        <article class="panel salary-panel">
+          <div class="panel-heading"><div><div class="eyebrow">COMPENSATION SIGNAL</div><h2>Salary by role</h2></div><span class="panel-tag">₹ LPA</span></div>
+          <p class="panel-desc">Illustrative median salary by role category.</p>
+          <div id="salaryChart" class="salary-chart"></div>
+          <div class="chart-foot">Values are examples, not verified market salaries.</div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel location-panel" id="locations">
+          <div class="panel-heading"><div><div class="eyebrow">WHERE TO LOOK</div><h2>Hiring hotspots</h2></div><span class="panel-tag">INDIA</span></div>
+          <div id="locationsList" class="locations-list"></div>
+        </article>
+        <article class="panel roles-panel" id="roles">
+          <div class="panel-heading"><div><div class="eyebrow">EXPLORE OPPORTUNITIES</div><h2>Role snapshots</h2></div><span class="panel-tag">SAMPLE</span></div>
+          <div class="table-wrap"><table><thead><tr><th>ROLE</th><th>CATEGORY</th><th>LEVEL</th><th>MEDIAN CTC</th></tr></thead><tbody id="rolesTable"></tbody></table></div>
+          <div class="table-foot">Showing sample role records. Replace with sourced listings for research use.</div>
+        </article>
+      </section>
+      <footer><span>LAUNCHPAD <b>·</b> FRESHER JOB MARKET INSIGHTS</span><span>Portfolio project · Data is illustrative</span></footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
